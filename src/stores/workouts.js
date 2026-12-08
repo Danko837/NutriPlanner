@@ -33,6 +33,24 @@ export const useWorkoutsStore = defineStore('workouts', () => {
     thisWeekWorkouts.value.reduce((sum, workout) => sum + workoutVolume(workout), 0),
   )
 
+  // Objem po týždňoch za posledných N týždňov (pre graf), od najstaršieho
+  function getWeeklyVolume(weeks = 8) {
+    const result = []
+    for (let i = weeks - 1; i >= 0; i--) {
+      const start = parseISODate(startOfWeekISO())
+      start.setDate(start.getDate() - i * 7)
+      const end = new Date(start)
+      end.setDate(end.getDate() + 7)
+      const startISO = toISODate(start)
+      const endISO = toISODate(end)
+      const volume = workouts.value
+        .filter((workout) => workout.date >= startISO && workout.date < endISO)
+        .reduce((sum, workout) => sum + workoutVolume(workout), 0)
+      result.push({ weekStart: startISO, value: volume })
+    }
+    return result
+  }
+
   const totalVolume = computed(() => workouts.value.reduce((sum, workout) => sum + workoutVolume(workout), 0))
 
   // --- Funkcie na čítanie ---
@@ -96,6 +114,7 @@ export const useWorkoutsStore = defineStore('workouts', () => {
     thisWeekVolume,
     totalVolume,
     getWorkout,
+    getWeeklyVolume,
     getExerciseHistory,
     getPersonalRecord,
     addWorkout,

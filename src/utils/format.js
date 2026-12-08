@@ -24,6 +24,12 @@ export function formatDateShort(iso) {
   return parseISODate(iso).toLocaleDateString('sk-SK', { weekday: 'short', day: 'numeric', month: 'numeric' })
 }
 
+// "2026-12-05" → "5. 12." (popisky grafov)
+export function formatDayMonth(iso) {
+  const date = parseISODate(iso)
+  return `${date.getDate()}. ${date.getMonth() + 1}.`
+}
+
 // "2026-12-05" → "sobota 5. decembra 2026"
 export function formatDateLong(iso) {
   return parseISODate(iso).toLocaleDateString('sk-SK', {

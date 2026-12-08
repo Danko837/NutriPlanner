@@ -58,10 +58,11 @@ const areaPath = computed(() => `${linePath.value} L ${coords.value.at(-1).x} 10
 
 const goalY = computed(() => (props.goal === null ? null : toY(props.goal)))
 
-// Popisky osi Y: horná, stredná, dolná hodnota
+// Popisky osi Y: horná, stredná, dolná hodnota (veľké čísla bez desatín)
 const yLabels = computed(() => {
   const { min, max } = range.value
-  return [max, (min + max) / 2, min].map((value) => ({ value, y: toY(value) }))
+  const decimals = max >= 100 ? 0 : 1
+  return [max, (min + max) / 2, min].map((value) => ({ value: formatNumber(value, decimals), y: toY(value) }))
 })
 
 // --- Tooltip: najbližší bod k pozícii myši alebo prsta ---
@@ -80,7 +81,7 @@ const activePoint = computed(() => (activeIndex.value === null ? null : coords.v
   <div class="chart" :style="{ '--chart-color': color, height: `${height}px` }">
     <div class="chart__y" aria-hidden="true">
       <span v-for="label in yLabels" :key="label.y" :style="{ top: `${label.y}%` }">
-        {{ formatNumber(label.value) }}
+        {{ label.value }}
       </span>
     </div>
 
@@ -160,11 +161,16 @@ const activePoint = computed(() => (activeIndex.value === null ? null : coords.v
 
 .chart__plot {
   position: relative;
+  min-height: 0;
   touch-action: pan-y; /* na mobile ostane posúvanie stránky */
   cursor: crosshair;
 }
 
+/* Absolútne umiestnenie: SVG s viewBox 0–100 by inak malo pomer strán 1:1
+   a natiahlo by graf do výšky. Takto vyplní presne rámček grafu. */
 .chart__svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
