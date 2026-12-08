@@ -269,6 +269,18 @@ a:hover {
   color: var(--color-text-faint);
 }
 
+/* Číselné polia bez šípok (spinnerov) – hodnotu sa píše, šípky iba zavadzajú */
+.field[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.field[type='number']::-webkit-inner-spin-button,
+.field[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 /* Karta – základný povrch obsahu */
 .card {
   background-color: var(--color-surface);
