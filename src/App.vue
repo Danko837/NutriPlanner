@@ -1,13 +1,11 @@
 <script setup>
 // Koreňový komponent: navigácia + obsah aktuálnej stránky.
-import { ChartLine, ChefHat, Dumbbell, LayoutDashboard, Library, Settings, Utensils } from '@lucide/vue'
+import { ChartLine, ChefHat, LayoutDashboard, Settings, Utensils } from '@lucide/vue'
 import AppSidebar from '@/components/AppSidebar.vue'
 
 // Položky menu – poradie tu určuje poradie v navigácii
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/workouts', label: 'Tréningy', icon: Dumbbell },
-  { to: '/exercises', label: 'Cviky', icon: Library },
   { to: '/nutrition', label: 'Výživa', icon: Utensils },
   { to: '/recipes', label: 'Recepty', icon: ChefHat },
   { to: '/progress', label: 'Progres', icon: ChartLine },
@@ -22,7 +20,7 @@ const navItems = [
     <main class="app-main">
       <!-- v-slot nám dá komponent stránky, aby sme ho mohli obaliť animáciou.
            :key podľa adresy: pri zmene URL sa stránka vytvorí nanovo, aj keď
-           dve trasy používajú rovnaký komponent (napr. úprava → nový tréning). -->
+           dve adresy používajú rovnaký komponent (napr. /recipes/losos → /recipes/omeleta). -->
       <RouterView v-slot="{ Component, route }">
         <Transition name="page" mode="out-in">
           <component :is="Component" :key="route.path" />

@@ -15,48 +15,11 @@ const router = createRouter({
       meta: { title: 'Dashboard' },
     },
     {
-      path: '/workouts',
-      name: 'workouts',
+      path: '/nutrition',
+      name: 'nutrition',
       // Lazy loading: kód stránky sa stiahne až pri prvej návšteve
-      component: () => import('@/views/WorkoutsView.vue'),
-      meta: { title: 'Tréningy' },
-    },
-    {
-      // Statická trasa "new" má prednosť pred dynamickou ":id"
-      path: '/workouts/new',
-      name: 'workout-new',
-      component: () => import('@/views/WorkoutEditorView.vue'),
-      meta: { title: 'Nový tréning' },
-    },
-    {
-      path: '/workouts/:id',
-      name: 'workout-detail',
-      component: () => import('@/views/WorkoutDetailView.vue'),
-      props: true,
-      meta: { title: 'Detail tréningu' },
-    },
-    {
-      // Rovnaký komponent ako pri novom tréningu, len dostane id
-      path: '/workouts/:id/edit',
-      name: 'workout-edit',
-      component: () => import('@/views/WorkoutEditorView.vue'),
-      props: true,
-      meta: { title: 'Úprava tréningu' },
-    },
-    {
-      path: '/exercises',
-      name: 'exercises',
-      component: () => import('@/views/ExercisesView.vue'),
-      meta: { title: 'Cviky' },
-    },
-    {
-      // Dynamická trasa: :slug je napr. "bench-press".
-      // props: true odovzdá slug komponentu ako prop (namiesto čítania $route.params)
-      path: '/exercises/:slug',
-      name: 'exercise-detail',
-      component: () => import('@/views/ExerciseDetailView.vue'),
-      props: true,
-      meta: { title: 'Detail cviku' },
+      component: () => import('@/views/NutritionView.vue'),
+      meta: { title: 'Výživa' },
     },
     {
       path: '/recipes',
@@ -72,12 +35,6 @@ const router = createRouter({
       component: () => import('@/views/RecipeDetailView.vue'),
       props: true,
       meta: { title: 'Recept' },
-    },
-    {
-      path: '/nutrition',
-      name: 'nutrition',
-      component: () => import('@/views/NutritionView.vue'),
-      meta: { title: 'Výživa' },
     },
     {
       path: '/progress',
@@ -107,7 +64,7 @@ const router = createRouter({
 
 // Po každej navigácii nastav titulok karty prehliadača
 router.afterEach((to) => {
-  document.title = to.meta.title ? `${to.meta.title} · Nutri Planner` : 'Nutri Planner'
+  document.title = to.meta.title ? `${to.meta.title} · NutriPlanner` : 'NutriPlanner'
 })
 
 export default router

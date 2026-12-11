@@ -45,12 +45,6 @@ export function formatNumber(value, maxDecimals = 1) {
   return Number(value || 0).toLocaleString('sk-SK', { maximumFractionDigits: maxDecimals })
 }
 
-// Slovenské skloňovanie podľa čísla: plural(3, 'séria', 'série', 'sérií') → "3 série"
-export function plural(count, one, few, many) {
-  if (count === 1) return `${count} ${one}`
-  if (count >= 2 && count <= 4) return `${count} ${few}`
-  return `${count} ${many}`
-}
 
 // Text na porovnávanie pri hľadaní: bez diakritiky a malými písmenami ("Mŕtvy" → "mrtvy")
 export function normalizeText(text) {

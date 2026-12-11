@@ -1,9 +1,8 @@
 <script setup>
-// Progress – telesná hmotnosť, týždenný tréningový objem a kalórie v grafoch.
+// Progress – telesná hmotnosť, kalórie a bielkoviny v grafoch.
 import { computed, ref } from 'vue'
 import { ChartLine, Plus, Trash2 } from '@lucide/vue'
 import { useProgressStore } from '@/stores/progress'
-import { useWorkoutsStore } from '@/stores/workouts'
 import { useNutritionStore } from '@/stores/nutrition'
 import { useSettingsStore } from '@/stores/settings'
 import { formatDateShort, formatDayMonth, formatNumber, parseISODate, todayISO, toISODate } from '@/utils/format'
@@ -15,7 +14,6 @@ import FormInput from '@/components/FormInput.vue'
 import BaseModal from '@/components/BaseModal.vue'
 
 const progressStore = useProgressStore()
-const workoutsStore = useWorkoutsStore()
 const nutritionStore = useNutritionStore()
 const settingsStore = useSettingsStore()
 
@@ -40,25 +38,25 @@ const toGoal = computed(() => {
 // História od najnovšieho záznamu
 const weightHistory = computed(() => [...progressStore.sortedWeights].reverse().slice(0, 10))
 
-// --- Tréningový objem po týždňoch ---
-const volumePoints = computed(() =>
-  workoutsStore.getWeeklyVolume(8).map((week) => ({ label: formatDayMonth(week.weekStart), value: week.value })),
-)
-const hasVolume = computed(() => volumePoints.value.some((point) => point.value > 0))
-
-// --- Kalórie za posledných 14 dní ---
-const caloriePoints = computed(() => {
-  const points = []
+// --- Kalórie a bielkoviny za posledných 14 dní ---
+// Súčty za každý z posledných 14 dní (od najstaršieho), z nich sa poskladajú oba grafy
+const last14Days = computed(() => {
+  const days = []
   for (let i = 13; i >= 0; i--) {
     const date = parseISODate(todayISO())
     date.setDate(date.getDate() - i)
     const iso = toISODate(date)
-    points.push({ label: formatDayMonth(iso), value: nutritionStore.getTotalsForDate(iso).kcal })
+    days.push({ label: formatDayMonth(iso), totals: nutritionStore.getTotalsForDate(iso) })
   }
-  return points
+  return days
 })
-const hasCalories = computed(() => caloriePoints.value.some((point) => point.value > 0))
+
+const caloriePoints = computed(() => last14Days.value.map((day) => ({ label: day.label, value: day.totals.kcal })))
+const proteinPoints = computed(() => last14Days.value.map((day) => ({ label: day.label, value: day.totals.protein })))
+const hasNutrition = computed(() => caloriePoints.value.some((point) => point.value > 0))
+
 const calorieGoal = computed(() => Number(settingsStore.profile.calorieGoal) || null)
+const proteinGoal = computed(() => Number(settingsStore.profile.proteinGoal) || null)
 
 // --- Zápis hmotnosti ---
 const isAddOpen = ref(false)
@@ -84,7 +82,7 @@ function saveWeight() {
 
 <template>
   <section>
-    <PageHeader eyebrow="Štatistiky" title="Progres" description="Vývoj telesnej hmotnosti, tréningového objemu a kalórií.">
+    <PageHeader eyebrow="Štatistiky" title="Progres" description="Vývoj telesnej hmotnosti, kalórií a bielkovín.">
       <template #actions>
         <button class="btn btn--primary" type="button" @click="openAdd"><Plus :size="18" /> Zapísať váhu</button>
       </template>
@@ -124,24 +122,31 @@ function saveWeight() {
     <div class="charts">
       <article class="card chart-card">
         <header class="chart-card__header">
-          <h2 class="chart-card__title">Tréningový objem</h2>
-          <span class="eyebrow">posledných 8 týždňov</span>
-        </header>
-        <ProgressChart v-if="hasVolume" :points="volumePoints" unit="kg" :height="180" />
-        <p v-else class="chart-card__empty">Graf sa zobrazí po prvom zapísanom tréningu.</p>
-      </article>
-
-      <article class="card chart-card">
-        <header class="chart-card__header">
           <h2 class="chart-card__title">Kalórie</h2>
           <span class="eyebrow">posledných 14 dní</span>
         </header>
         <ProgressChart
-          v-if="hasCalories"
+          v-if="hasNutrition"
           :points="caloriePoints"
           unit="kcal"
           :goal="calorieGoal"
           color="var(--color-carbs)"
+          :height="180"
+        />
+        <p v-else class="chart-card__empty">Graf sa zobrazí po prvom zapísanom jedle.</p>
+      </article>
+
+      <article class="card chart-card">
+        <header class="chart-card__header">
+          <h2 class="chart-card__title">Bielkoviny</h2>
+          <span class="eyebrow">posledných 14 dní</span>
+        </header>
+        <ProgressChart
+          v-if="hasNutrition"
+          :points="proteinPoints"
+          unit="g"
+          :goal="proteinGoal"
+          color="var(--color-protein)"
           :height="180"
         />
         <p v-else class="chart-card__empty">Graf sa zobrazí po prvom zapísanom jedle.</p>

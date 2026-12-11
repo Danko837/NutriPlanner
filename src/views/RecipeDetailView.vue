@@ -27,7 +27,7 @@ const isCustom = computed(() => recipesStore.isCustom(props.slug))
 const isFavorite = computed(() => recipesStore.isFavorite(props.slug))
 
 watchEffect(() => {
-  if (recipe.value) document.title = `${recipe.value.name} · Nutri Planner`
+  if (recipe.value) document.title = `${recipe.value.name} · NutriPlanner`
 })
 
 // --- Pridanie do denníka ---

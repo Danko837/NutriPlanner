@@ -67,7 +67,8 @@ function confirmReset() {
       <div class="card settings__card settings__card--danger">
         <h2 class="settings__title">Dáta</h2>
         <p class="text-muted">
-          Všetko sa ukladá iba v tomto prehliadači (localStorage). Vymazaním prídeš o tréningy, jedlá aj nastavenia.
+          Všetko sa ukladá iba v tomto prehliadači (localStorage). Vymazaním prídeš o jedlá,
+          vlastné recepty, záznamy hmotnosti aj nastavenia.
         </p>
         <div>
           <button class="btn btn--danger" type="button" @click="isResetOpen = true">Vymazať všetky dáta</button>

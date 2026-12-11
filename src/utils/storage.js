@@ -23,7 +23,7 @@ export function saveState(key, value) {
   }
 }
 
-// Vymaže všetky dáta Nutri Plannera z tohto prehliadača.
+// Vymaže všetky dáta NutriPlannera z tohto prehliadača.
 export function clearAllState() {
   Object.keys(localStorage)
     .filter((key) => key.startsWith(PREFIX))

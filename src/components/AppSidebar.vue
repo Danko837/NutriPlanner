@@ -8,13 +8,13 @@ defineProps({
   items: {
     type: Array,
     required: true,
-    // Každá položka: { to: '/workouts', label: 'Tréningy', icon: Dumbbell }
+    // Každá položka: { to: '/recipes', label: 'Recepty', icon: ChefHat }
   },
 })
 
 const route = useRoute()
 
-// Položka je aktívna aj na podstránkach: "Cviky" svieti aj na /exercises/drep.
+// Položka je aktívna aj na podstránkach: "Recepty" svieti aj na /recipes/losos-so-zemiakmi.
 // Dashboard ("/") len na presnej adrese, inak by svietil vždy.
 function isActive(path) {
   return path === '/' ? route.path === '/' : route.path.startsWith(path)
@@ -23,9 +23,9 @@ function isActive(path) {
 
 <template>
   <aside class="sidebar">
-    <RouterLink to="/" class="sidebar__brand" aria-label="Nutri Planner – dashboard">
+    <RouterLink to="/" class="sidebar__brand" aria-label="NutriPlanner – dashboard">
       <span class="sidebar__mark" aria-hidden="true"></span>
-      <span class="sidebar__wordmark">Nutri <span>Planner</span></span>
+      <span class="sidebar__wordmark">Nutri<span>Planner</span></span>
     </RouterLink>
 
     <nav class="sidebar__nav" aria-label="Hlavná navigácia">
@@ -67,7 +67,8 @@ function isActive(path) {
 
 .sidebar__nav {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-auto-columns: 1fr; /* rovnako široké stĺpce pre ľubovoľný počet položiek */
+  grid-auto-flow: column;
 }
 
 .sidebar__link {

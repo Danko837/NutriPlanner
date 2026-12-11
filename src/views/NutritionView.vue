@@ -288,13 +288,15 @@ function saveFood() {
 
 .layout {
   display: grid;
+  /* minmax(0, 1fr): dlhý názov jedla nesmie roztiahnuť stĺpec (a celú stránku) */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   align-items: start;
 }
 
 @media (min-width: 1000px) {
   .layout {
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 340px minmax(0, 1fr);
   }
 
   .summary {
@@ -326,11 +328,13 @@ function saveFood() {
 
 .meals {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
 .meal {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   padding: var(--space-4) var(--space-5);
 }
@@ -377,6 +381,7 @@ function saveFood() {
 
 .meal__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   padding: 0;
   list-style: none;
 }
