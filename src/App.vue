@@ -1,6 +1,6 @@
 <script setup>
 // Koreňový komponent: navigácia + obsah aktuálnej stránky.
-import { ChartLine, Dumbbell, LayoutDashboard, Library, Settings, Utensils } from '@lucide/vue'
+import { ChartLine, ChefHat, Dumbbell, LayoutDashboard, Library, Settings, Utensils } from '@lucide/vue'
 import AppSidebar from '@/components/AppSidebar.vue'
 
 // Položky menu – poradie tu určuje poradie v navigácii
@@ -9,6 +9,7 @@ const navItems = [
   { to: '/workouts', label: 'Tréningy', icon: Dumbbell },
   { to: '/exercises', label: 'Cviky', icon: Library },
   { to: '/nutrition', label: 'Výživa', icon: Utensils },
+  { to: '/recipes', label: 'Recepty', icon: ChefHat },
   { to: '/progress', label: 'Progres', icon: ChartLine },
   { to: '/settings', label: 'Nastavenia', icon: Settings },
 ]

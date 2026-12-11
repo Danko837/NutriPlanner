@@ -23,7 +23,15 @@ function shiftDay(days) {
   selectedDate.value = toISODate(date)
 }
 
-const dayLabel = computed(() => (isToday.value ? 'Dnes' : formatDateLong(selectedDate.value)))
+// Dnes / Včera / Zajtra, inak celý dátum. Budúce dni sú povolené – jedlá sa dajú plánovať dopredu.
+const dayLabel = computed(() => {
+  const today = parseISODate(todayISO())
+  const diff = Math.round((parseISODate(selectedDate.value) - today) / 86400000)
+  if (diff === 0) return 'Dnes'
+  if (diff === -1) return 'Včera'
+  if (diff === 1) return 'Zajtra'
+  return formatDateLong(selectedDate.value)
+})
 
 // --- Dáta dňa ---
 const totals = computed(() => nutritionStore.getTotalsForDate(selectedDate.value))
@@ -110,14 +118,17 @@ function saveFood() {
       </template>
     </PageHeader>
 
-    <div class="day-nav">
-      <button class="day-nav__btn" type="button" aria-label="Predchádzajúci deň" @click="shiftDay(-1)">
-        <ChevronLeft :size="20" />
-      </button>
-      <p class="day-nav__label">{{ dayLabel }}</p>
-      <button class="day-nav__btn" type="button" aria-label="Nasledujúci deň" :disabled="isToday" @click="shiftDay(1)">
-        <ChevronRight :size="20" />
-      </button>
+    <div class="day-row">
+      <div class="day-nav">
+        <button class="day-nav__btn" type="button" aria-label="Predchádzajúci deň" @click="shiftDay(-1)">
+          <ChevronLeft :size="20" />
+        </button>
+        <p class="day-nav__label">{{ dayLabel }}</p>
+        <button class="day-nav__btn" type="button" aria-label="Nasledujúci deň" @click="shiftDay(1)">
+          <ChevronRight :size="20" />
+        </button>
+      </div>
+      <button v-if="!isToday" class="btn btn--ghost" type="button" @click="selectedDate = todayISO()">Späť na dnes</button>
     </div>
 
     <div class="layout">
@@ -223,13 +234,21 @@ function saveFood() {
 </template>
 
 <style scoped>
+.day-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
 .day-nav {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   max-width: 420px;
-  margin-bottom: var(--space-5);
   padding: var(--space-2);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);

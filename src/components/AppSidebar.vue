@@ -25,7 +25,7 @@ function isActive(path) {
   <aside class="sidebar">
     <RouterLink to="/" class="sidebar__brand" aria-label="Nutri Planner – dashboard">
       <span class="sidebar__mark" aria-hidden="true"></span>
-      <span class="sidebar__wordmark">Nutri<span>Planner</span></span>
+      <span class="sidebar__wordmark">Nutri <span>Planner</span></span>
     </RouterLink>
 
     <nav class="sidebar__nav" aria-label="Hlavná navigácia">

@@ -59,6 +59,21 @@ const router = createRouter({
       meta: { title: 'Detail cviku' },
     },
     {
+      path: '/recipes',
+      name: 'recipes',
+      component: () => import('@/views/RecipesView.vue'),
+      meta: { title: 'Recepty' },
+    },
+    {
+      // Dynamická trasa: :slug je napr. "losos-so-zemiakmi".
+      // props: true odovzdá slug komponentu ako prop (namiesto čítania $route.params)
+      path: '/recipes/:slug',
+      name: 'recipe-detail',
+      component: () => import('@/views/RecipeDetailView.vue'),
+      props: true,
+      meta: { title: 'Recept' },
+    },
+    {
       path: '/nutrition',
       name: 'nutrition',
       component: () => import('@/views/NutritionView.vue'),

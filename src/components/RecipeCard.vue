@@ -87,7 +87,8 @@ const macroShare = computed(() => {
 }
 
 .recipe-card__main {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
   width: 100%;
   height: 100%;
@@ -131,6 +132,7 @@ const macroShare = computed(() => {
   line-height: 1.3;
 }
 
+/* margin-top: auto prilepí čísla ku spodku karty, aby boli v rade zarovnané */
 .recipe-card__numbers {
   display: flex;
   flex-wrap: wrap;
