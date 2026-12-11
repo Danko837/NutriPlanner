@@ -6,7 +6,7 @@ import EmptyState from '@/components/EmptyState.vue'
 
 <template>
   <section class="not-found">
-    <EmptyState :icon="Compass" title="Stránka nenájdená" description="Táto adresa v GymLogu neexistuje.">
+    <EmptyState :icon="Compass" title="Stránka nenájdená" description="Táto adresa v Nutri Planneri neexistuje.">
       <RouterLink to="/" class="btn btn--primary">Späť na dashboard</RouterLink>
     </EmptyState>
   </section>

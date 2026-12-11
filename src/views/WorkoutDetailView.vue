@@ -40,7 +40,7 @@ const exercises = computed(() =>
 )
 
 watchEffect(() => {
-  if (workout.value) document.title = `${workout.value.name} · GymLog`
+  if (workout.value) document.title = `${workout.value.name} · Nutri Planner`
 })
 
 const isDeleteOpen = ref(false)

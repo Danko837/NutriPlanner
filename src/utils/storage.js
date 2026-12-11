@@ -1,8 +1,8 @@
 // Pomocné funkcie pre localStorage.
 // localStorage vie uložiť iba text, preto dáta prevádzame na JSON a späť.
-// Všetky kľúče majú predponu "gymlog:", aby sa nemiešali s inými webmi na rovnakej doméne.
+// Všetky kľúče majú predponu "nutri:", aby sa nemiešali s inými webmi na rovnakej doméne.
 
-const PREFIX = 'gymlog:'
+const PREFIX = 'nutri:'
 
 // Načíta hodnotu. Ak neexistuje alebo je poškodená, vráti fallback.
 export function loadState(key, fallback) {
@@ -23,7 +23,7 @@ export function saveState(key, value) {
   }
 }
 
-// Vymaže všetky dáta GymLogu z tohto prehliadača.
+// Vymaže všetky dáta Nutri Plannera z tohto prehliadača.
 export function clearAllState() {
   Object.keys(localStorage)
     .filter((key) => key.startsWith(PREFIX))

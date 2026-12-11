@@ -1,11 +1,12 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import DashboardView from '@/views/DashboardView.vue'
 
-// Hash história (URL ako /#/workouts): GitHub Pages je statický hosting
-// a nevie presmerovať /workouts na index.html. S hashom obnovenie stránky
-// (F5) funguje na každej podstránke bez chyby 404.
+// Hash história (URL ako /#/nutrition): GitHub Pages je statický hosting
+// a nevie presmerovať /nutrition na index.html. S hashom obnovenie stránky
+// (F5) funguje na každej podstránke bez chyby 404. Bez argumentu berie
+// router aktuálnu adresu stránky, takže aplikácia funguje na akejkoľvek ceste.
 const router = createRouter({
-  history: createWebHashHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(),
   routes: [
     {
       path: '/',
@@ -91,7 +92,7 @@ const router = createRouter({
 
 // Po každej navigácii nastav titulok karty prehliadača
 router.afterEach((to) => {
-  document.title = to.meta.title ? `${to.meta.title} · GymLog` : 'GymLog'
+  document.title = to.meta.title ? `${to.meta.title} · Nutri Planner` : 'Nutri Planner'
 })
 
 export default router

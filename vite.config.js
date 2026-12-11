@@ -5,11 +5,11 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
-  // Na GitHub Pages beží aplikácia na adrese https://danko837.github.io/GymLog/,
-  // preto produkčný režim (npm run build aj npm run preview) potrebuje základnú cestu
-  // /GymLog/. Pri vývoji (npm run dev) stačí /.
-  base: mode === 'production' ? '/GymLog/' : '/',
+export default defineConfig({
+  // Relatívne cesty k súborom ('./assets/...'): build funguje na akejkoľvek adrese,
+  // napr. https://danko837.github.io/<názov-repa>/ na GitHub Pages aj lokálne.
+  // Dá sa to vďaka hash histórii v routeri (adresy stránok sú za znakom #).
+  base: './',
   plugins: [
     vue(),
     vueDevTools(),
@@ -19,4 +19,4 @@ export default defineConfig(({ mode }) => ({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-}))
+})

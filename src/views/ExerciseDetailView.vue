@@ -35,7 +35,7 @@ function setsSummary(sets) {
 
 // Titulok karty prehliadača podľa názvu cviku
 watchEffect(() => {
-  if (exercise.value) document.title = `${exercise.value.name} · GymLog`
+  if (exercise.value) document.title = `${exercise.value.name} · Nutri Planner`
 })
 
 const isDeleteOpen = ref(false)
