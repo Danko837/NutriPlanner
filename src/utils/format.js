@@ -59,3 +59,11 @@ export function normalizeText(text) {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
 }
+
+// Z textu vytvorí slug do URL: "Tuniakový šalát" → "tuniakovy-salat"
+export function slugify(text) {
+  return normalizeText(text)
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-') // všetko okrem písmen a číslic → pomlčka
+    .replace(/^-+|-+$/g, '') // pomlčky na začiatku a konci preč
+}

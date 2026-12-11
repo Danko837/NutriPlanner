@@ -269,6 +269,15 @@ a:hover {
   color: var(--color-text-faint);
 }
 
+/* Viacriadkové pole (textarea) používa rovnakú triedu .field */
+textarea.field {
+  height: auto;
+  min-height: 96px;
+  padding: var(--space-3);
+  line-height: 1.5;
+  resize: vertical;
+}
+
 /* Číselné polia bez šípok (spinnerov) – hodnotu sa píše, šípky iba zavadzajú */
 .field[type='number'] {
   -moz-appearance: textfield;
