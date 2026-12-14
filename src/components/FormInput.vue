@@ -1,7 +1,4 @@
 <script setup>
-// FormInput – textové alebo číselné pole s labelom.
-// Podporuje v-model: rodič napíše <FormInput v-model="weight" label="Váha" />
-// a Vue to rozloží na :modelValue="weight" + @update:modelValue="weight = $event".
 import { useId } from 'vue'
 
 const props = defineProps({
@@ -9,7 +6,7 @@ const props = defineProps({
   label: { type: String, required: true },
   type: { type: String, default: 'text' },
   placeholder: { type: String, default: '' },
-  unit: { type: String, default: '' }, // napr. "kg" zobrazené vpravo v poli
+  unit: { type: String, default: '' },
   min: { type: [Number, String], default: undefined },
   max: { type: [Number, String], default: undefined },
   step: { type: [Number, String], default: undefined },
@@ -19,12 +16,10 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
-// Jedinečné id prepojí <label for> s <input id> (klik na label zameria pole)
 const id = useId()
 
 function onInput(event) {
   const value = event.target.value
-  // Číselné pole vracia rodičovi číslo, nie text. Prázdne pole ostane ''.
   if (props.type === 'number' && value !== '') {
     emit('update:modelValue', Number(value))
   } else {

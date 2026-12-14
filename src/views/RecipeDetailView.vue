@@ -1,6 +1,4 @@
 <script setup>
-// Detail receptu – adresa /recipes/:slug (router odovzdá slug ako prop).
-// Recept sa dá pridať do kalorického denníka na ľubovoľný deň a v ľubovoľnom počte porcií.
 import { computed, ref, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowLeft, CalendarPlus, Check, Heart, SearchX } from '@lucide/vue'
@@ -30,8 +28,6 @@ watchEffect(() => {
   if (recipe.value) document.title = `${recipe.value.name} · NutriPlanner`
 })
 
-// --- Pridanie do denníka ---
-// Kategória receptu → predvolené jedlo dňa
 const MEAL_BY_CATEGORY = { Raňajky: 'breakfast', Obed: 'lunch', Večera: 'dinner', Snack: 'snack' }
 
 const isAddOpen = ref(false)
@@ -43,7 +39,6 @@ function openAdd() {
   isAddOpen.value = true
 }
 
-// Hodnoty prepočítané na zvolený počet porcií
 const scaled = computed(() => {
   const servings = addForm.value.servings
   return {
@@ -73,7 +68,6 @@ function addToDiary() {
   isAddOpen.value = false
 }
 
-// --- Zmazanie vlastného receptu ---
 const isDeleteOpen = ref(false)
 
 function deleteRecipe() {
@@ -283,7 +277,6 @@ function deleteRecipe() {
   counter-reset: step;
 }
 
-/* Číslovanie krokov cez CSS počítadlo */
 .steps li {
   display: grid;
   grid-template-columns: 28px 1fr;

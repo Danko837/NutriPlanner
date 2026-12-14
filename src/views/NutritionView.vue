@@ -1,5 +1,4 @@
 <script setup>
-// Nutrition – kalorický denník: jedlá podľa dňa, súčet kalórií a makier voči cieľu.
 import { computed, ref } from 'vue'
 import { ChevronLeft, ChevronRight, Plus, Trash2 } from '@lucide/vue'
 import { MEALS, useNutritionStore } from '@/stores/nutrition'
@@ -13,7 +12,6 @@ import BaseModal from '@/components/BaseModal.vue'
 const nutritionStore = useNutritionStore()
 const settingsStore = useSettingsStore()
 
-// --- Vybraný deň ---
 const selectedDate = ref(todayISO())
 const isToday = computed(() => selectedDate.value === todayISO())
 
@@ -23,7 +21,6 @@ function shiftDay(days) {
   selectedDate.value = toISODate(date)
 }
 
-// Dnes / Včera / Zajtra, inak celý dátum. Budúce dni sú povolené – jedlá sa dajú plánovať dopredu.
 const dayLabel = computed(() => {
   const today = parseISODate(todayISO())
   const diff = Math.round((parseISODate(selectedDate.value) - today) / 86400000)
@@ -33,11 +30,9 @@ const dayLabel = computed(() => {
   return formatDateLong(selectedDate.value)
 })
 
-// --- Dáta dňa ---
 const totals = computed(() => nutritionStore.getTotalsForDate(selectedDate.value))
 const entries = computed(() => nutritionStore.getEntriesForDate(selectedDate.value))
 
-// Ciele z nastavení (prázdne pole = 0)
 const goals = computed(() => {
   const profile = settingsStore.profile
   return {
@@ -48,7 +43,6 @@ const goals = computed(() => {
   }
 })
 
-// Jedlá rozdelené podľa časti dňa: { breakfast: [...], lunch: [...], ... }
 const entriesByMeal = computed(() =>
   Object.fromEntries(MEALS.map((meal) => [meal.id, entries.value.filter((entry) => entry.meal === meal.id)])),
 )
@@ -57,7 +51,6 @@ function mealCalories(mealId) {
   return entriesByMeal.value[mealId].reduce((sum, entry) => sum + entry.kcal, 0)
 }
 
-// --- Pridanie jedla ---
 const isAddOpen = ref(false)
 const form = ref(emptyForm('breakfast'))
 const errors = ref({})
@@ -72,7 +65,6 @@ function openAdd(mealId) {
   isAddOpen.value = true
 }
 
-// Posledné jedlá (bez duplicít) na rýchle opätovné pridanie
 const recentFoods = computed(() => {
   const seen = new Set()
   const result = []
@@ -92,7 +84,6 @@ function fillFromRecent(entry) {
   errors.value = {}
 }
 
-// Kalórie dopočítané z makier (4 / 4 / 9 kcal na gram)
 const caloriesFromMacros = computed(() =>
   Math.round(Number(form.value.protein || 0) * 4 + Number(form.value.carbs || 0) * 4 + Number(form.value.fat || 0) * 9),
 )
@@ -288,7 +279,6 @@ function saveFood() {
 
 .layout {
   display: grid;
-  /* minmax(0, 1fr): dlhý názov jedla nesmie roztiahnuť stĺpec (a celú stránku) */
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   align-items: start;
@@ -497,7 +487,6 @@ function saveFood() {
   gap: var(--space-3);
 }
 
-/* Tlačidlo zarovnané s poľom (pod labelom), aj keď sa pod poľom zobrazí chyba */
 .kcal-row .btn {
   height: 42px;
   margin-top: 22px;

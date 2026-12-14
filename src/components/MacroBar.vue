@@ -1,6 +1,4 @@
 <script setup>
-// MacroBar – pruh plnenia denného cieľa (kalórie alebo makroživina).
-// Príklad: <MacroBar label="Bielkoviny" :value="120" :goal="160" color="var(--color-protein)" />
 import { computed } from 'vue'
 import { formatNumber } from '@/utils/format'
 
@@ -12,7 +10,6 @@ const props = defineProps({
   color: { type: String, default: 'var(--color-accent)' },
 })
 
-// Percento splnenia; pruh nikdy nepresiahne 100 %
 const percent = computed(() => (props.goal > 0 ? Math.min(100, (props.value / props.goal) * 100) : 0))
 
 const remaining = computed(() => props.goal - props.value)

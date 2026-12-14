@@ -1,6 +1,3 @@
-// Predvolené recepty. Hodnoty sú na 1 porciu a sú orientačné (približné nutričné tabuľky).
-// "id" je zároveň slug do URL (/recipes/ovsena-kasa), preto je bez diakritiky a medzier.
-
 export const RECIPE_CATEGORIES = ['Raňajky', 'Obed', 'Večera', 'Snack']
 
 export const DEFAULT_RECIPES = [

@@ -1,7 +1,4 @@
 <script setup>
-// BaseModal – modálne okno. Otvorenie riadi rodič cez v-model:
-// <BaseModal v-model="isOpen" title="Pridať jedlo"> ...obsah... </BaseModal>
-// Obsah ide do predvoleného slotu, tlačidlá do slotu "footer".
 import { onMounted, onUnmounted, useId, watch } from 'vue'
 import { X } from '@lucide/vue'
 
@@ -18,7 +15,6 @@ function close() {
   emit('update:modelValue', false)
 }
 
-// Zatvorenie klávesou Escape
 function onKeydown(event) {
   if (event.key === 'Escape' && props.modelValue) {
     close()
@@ -31,7 +27,6 @@ onUnmounted(() => {
   document.body.style.overflow = ''
 })
 
-// Kým je okno otvorené, stránka pod ním sa neposúva
 watch(
   () => props.modelValue,
   (isOpen) => {
@@ -41,7 +36,6 @@ watch(
 </script>
 
 <template>
-  <!-- Teleport presunie okno na koniec <body>, aby ho neorezal žiadny rodič -->
   <Teleport to="body">
     <Transition name="modal">
       <div v-if="modelValue" class="modal" @click.self="close">
@@ -131,7 +125,6 @@ watch(
   padding: 0 var(--space-5) var(--space-5);
 }
 
-/* Animácia: pozadie sa rozjasní, panel jemne vyskočí */
 .modal-enter-active,
 .modal-leave-active {
   transition: opacity var(--duration-base) var(--ease-out);

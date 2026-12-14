@@ -1,21 +1,15 @@
 <script setup>
-// AppSidebar – hlavná navigácia.
-// Na počítači je to bočný panel vľavo, na mobile spodná lišta s ikonami.
-// Položky dostane cez prop "items", takže komponent nemá natvrdo zapísané stránky.
 import { useRoute } from 'vue-router'
 
 defineProps({
   items: {
     type: Array,
     required: true,
-    // Každá položka: { to: '/recipes', label: 'Recepty', icon: ChefHat }
   },
 })
 
 const route = useRoute()
 
-// Položka je aktívna aj na podstránkach: "Recepty" svieti aj na /recipes/losos-so-zemiakmi.
-// Dashboard ("/") len na presnej adrese, inak by svietil vždy.
 function isActive(path) {
   return path === '/' ? route.path === '/' : route.path.startsWith(path)
 }
@@ -47,7 +41,6 @@ function isActive(path) {
 </template>
 
 <style scoped>
-/* ---------- Mobil: spodná lišta ---------- */
 .sidebar {
   position: fixed;
   right: 0;
@@ -57,7 +50,7 @@ function isActive(path) {
   background-color: rgb(10 10 10 / 0.9);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--color-border);
-  padding-bottom: env(safe-area-inset-bottom); /* výrez na iPhone */
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .sidebar__brand,
@@ -67,7 +60,7 @@ function isActive(path) {
 
 .sidebar__nav {
   display: grid;
-  grid-auto-columns: 1fr; /* rovnako široké stĺpce pre ľubovoľný počet položiek */
+  grid-auto-columns: 1fr;
   grid-auto-flow: column;
 }
 
@@ -89,12 +82,10 @@ function isActive(path) {
   text-decoration: none;
 }
 
-/* Aktívna položka (trieda is-active z funkcie isActive) */
 .sidebar__link.is-active {
   color: var(--color-accent);
 }
 
-/* ---------- Počítač: bočný panel ---------- */
 @media (min-width: 900px) {
   .sidebar {
     top: 0;
@@ -166,7 +157,6 @@ function isActive(path) {
     color: var(--color-text);
   }
 
-  /* Zelený pásik vľavo pri aktívnej položke */
   .sidebar__link.is-active::before {
     content: '';
     position: absolute;

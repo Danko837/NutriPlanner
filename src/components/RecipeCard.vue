@@ -1,19 +1,15 @@
 <script setup>
-// RecipeCard – karta receptu: názov, kategória, čas, kalórie a makrá.
-// Sama nevie, čo sa po kliknutí stane: pošle rodičovi udalosť "select" (otvoriť recept)
-// alebo "toggle-favorite" (pridať/odobrať z obľúbených) s id receptu.
 import { computed } from 'vue'
 import { Clock, Heart } from '@lucide/vue'
 import { formatNumber } from '@/utils/format'
 
 const props = defineProps({
-  recipe: { type: Object, required: true }, // { id, name, category, time, kcal, protein, carbs, fat }
+  recipe: { type: Object, required: true },
   isFavorite: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['select', 'toggle-favorite'])
 
-// Podiel kalórií z makier v percentách (pre farebný pruh): bielkoviny a sacharidy 4 kcal/g, tuky 9 kcal/g
 const macroShare = computed(() => {
   const protein = props.recipe.protein * 4
   const carbs = props.recipe.carbs * 4
@@ -104,7 +100,7 @@ const macroShare = computed(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  padding-right: var(--space-7); /* miesto pre srdiečko */
+  padding-right: var(--space-7);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
@@ -132,7 +128,6 @@ const macroShare = computed(() => {
   line-height: 1.3;
 }
 
-/* margin-top: auto prilepí čísla ku spodku karty, aby boli v rade zarovnané */
 .recipe-card__numbers {
   display: flex;
   flex-wrap: wrap;
@@ -198,7 +193,6 @@ const macroShare = computed(() => {
   color: var(--color-accent);
 }
 
-/* Vyplnené srdiečko pri obľúbenom recepte */
 .recipe-card__fav--active :deep(svg) {
   fill: currentColor;
 }

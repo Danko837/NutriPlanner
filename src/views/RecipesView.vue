@@ -1,5 +1,4 @@
 <script setup>
-// Recepty – vyhľadávanie, filter podľa kategórie, obľúbené, triedenie a vlastné recepty.
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Heart, Plus, Search } from '@lucide/vue'
@@ -16,14 +15,12 @@ import BaseModal from '@/components/BaseModal.vue'
 const router = useRouter()
 const recipesStore = useRecipesStore()
 
-// --- Filter a triedenie ---
 const search = ref('')
 const category = ref('Všetky')
 const categoryOptions = ['Všetky', ...RECIPE_CATEGORIES, 'Obľúbené']
 const sortBy = ref('name')
 
 const filteredRecipes = computed(() => {
-  // Hľadanie ignoruje diakritiku: "salat" nájde "šalát"
   const query = normalizeText(search.value.trim())
 
   const result = recipesStore.recipes.filter((recipe) => {
@@ -36,14 +33,13 @@ const filteredRecipes = computed(() => {
   if (sortBy.value === 'protein') return [...result].sort((a, b) => b.protein - a.protein)
   if (sortBy.value === 'kcal') return [...result].sort((a, b) => a.kcal - b.kcal)
   if (sortBy.value === 'time') return [...result].sort((a, b) => a.time - b.time)
-  return result // store už vracia recepty podľa abecedy
+  return result
 })
 
 function openRecipe(id) {
   router.push({ name: 'recipe-detail', params: { slug: id } })
 }
 
-// --- Vlastný recept ---
 const isAddOpen = ref(false)
 const form = ref(emptyForm())
 const errors = ref({})
@@ -72,7 +68,6 @@ const caloriesFromMacros = computed(() =>
   Math.round(Number(form.value.protein || 0) * 4 + Number(form.value.carbs || 0) * 4 + Number(form.value.fat || 0) * 9),
 )
 
-// Text z textarea → zoznam riadkov bez prázdnych
 function toLines(text) {
   return text
     .split('\n')
@@ -231,7 +226,6 @@ function saveRecipe() {
   position: relative;
 }
 
-/* Label poľa vizuálne skryjeme (ostane pre čítačky), vľavo bude ikona lupy */
 .toolbar__search :deep(.label) {
   position: absolute;
   width: 1px;
@@ -290,7 +284,6 @@ function saveRecipe() {
   gap: var(--space-3);
 }
 
-/* Tlačidlo zarovnané s poľom (pod labelom), aj keď sa pod poľom zobrazí chyba */
 .kcal-row .btn {
   height: 42px;
   margin-top: 22px;

@@ -1,5 +1,4 @@
 <script setup>
-// Progress – telesná hmotnosť, kalórie a bielkoviny v grafoch.
 import { computed, ref } from 'vue'
 import { ChartLine, Plus, Trash2 } from '@lucide/vue'
 import { useProgressStore } from '@/stores/progress'
@@ -17,7 +16,6 @@ const progressStore = useProgressStore()
 const nutritionStore = useNutritionStore()
 const settingsStore = useSettingsStore()
 
-// --- Hmotnosť ---
 const weightGoal = computed(() => Number(settingsStore.profile.weightGoal) || null)
 
 const weightPoints = computed(() =>
@@ -35,11 +33,8 @@ const toGoal = computed(() => {
   return Math.abs(progressStore.latestWeight.weight - weightGoal.value)
 })
 
-// História od najnovšieho záznamu
 const weightHistory = computed(() => [...progressStore.sortedWeights].reverse().slice(0, 10))
 
-// --- Kalórie a bielkoviny za posledných 14 dní ---
-// Súčty za každý z posledných 14 dní (od najstaršieho), z nich sa poskladajú oba grafy
 const last14Days = computed(() => {
   const days = []
   for (let i = 13; i >= 0; i--) {
@@ -58,7 +53,6 @@ const hasNutrition = computed(() => caloriePoints.value.some((point) => point.va
 const calorieGoal = computed(() => Number(settingsStore.profile.calorieGoal) || null)
 const proteinGoal = computed(() => Number(settingsStore.profile.proteinGoal) || null)
 
-// --- Zápis hmotnosti ---
 const isAddOpen = ref(false)
 const form = ref({ date: todayISO(), weight: '' })
 const weightError = ref('')
@@ -201,7 +195,6 @@ function saveWeight() {
   margin-bottom: var(--space-4);
 }
 
-/* Na mobile: nepárna posledná karta sa roztiahne na celý riadok */
 .stats > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }

@@ -1,6 +1,4 @@
 <script setup>
-// EmptyState – zobrazí sa, keď ešte nie sú žiadne dáta.
-// Ikonu dostane ako komponent (prop), tlačidlo vloží rodič do slotu.
 defineProps({
   title: { type: String, required: true },
   description: { type: String, default: '' },

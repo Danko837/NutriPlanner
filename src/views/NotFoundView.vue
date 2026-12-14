@@ -1,5 +1,4 @@
 <script setup>
-// 404 – zobrazí sa pre každú adresu, ktorá nemá vlastnú trasu v routeri.
 import { Compass } from '@lucide/vue'
 import EmptyState from '@/components/EmptyState.vue'
 </script>

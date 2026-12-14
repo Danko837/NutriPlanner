@@ -1,6 +1,4 @@
 <script setup>
-// PageHeader – jednotná hlavička každej stránky.
-// Tlačidlá vpravo vloží rodič cez slot "actions".
 defineProps({
   title: { type: String, required: true },
   eyebrow: { type: String, default: '' },

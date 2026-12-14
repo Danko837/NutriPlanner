@@ -1,10 +1,8 @@
 <script setup>
-// ChipGroup – rad "čipov" na výber jednej možnosti (napr. filter kategórií).
-// Podporuje v-model: <ChipGroup v-model="category" :options="['Všetky', 'Obed']" label="Kategória" />
 defineProps({
   modelValue: { type: String, required: true },
-  options: { type: Array, required: true }, // zoznam textov
-  label: { type: String, required: true }, // popis skupiny pre čítačky obrazovky
+  options: { type: Array, required: true },
+  label: { type: String, required: true },
 })
 
 const emit = defineEmits(['update:modelValue'])

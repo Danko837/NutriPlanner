@@ -1,6 +1,4 @@
 <script setup>
-// Settings – profil a denné ciele. Hodnoty sú priamo v settings store,
-// v-model ich mení a store ich automaticky uloží do localStorage.
 import { ref } from 'vue'
 import { Check } from '@lucide/vue'
 import { useSettingsStore } from '@/stores/settings'
@@ -14,7 +12,6 @@ const isResetOpen = ref(false)
 
 function confirmReset() {
   clearAllState()
-  // Znovu načítame aplikáciu, aby všetky stores začali s prázdnymi dátami
   window.location.reload()
 }
 </script>

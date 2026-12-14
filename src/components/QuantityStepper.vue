@@ -1,6 +1,4 @@
 <script setup>
-// QuantityStepper – výber množstva tlačidlami − a + (napr. počet porcií).
-// Podporuje v-model: <QuantityStepper v-model="servings" label="Porcie" :step="0.5" />
 import { formatNumber } from '@/utils/format'
 
 const props = defineProps({
@@ -16,7 +14,6 @@ const emit = defineEmits(['update:modelValue'])
 
 function change(direction) {
   const next = props.modelValue + direction * props.step
-  // Hodnota ostane v rozsahu min–max; zaokrúhlenie odstráni chyby typu 0.1 + 0.2
   const clamped = Math.min(props.max, Math.max(props.min, next))
   emit('update:modelValue', Math.round(clamped * 100) / 100)
 }

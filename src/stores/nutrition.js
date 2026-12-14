@@ -2,7 +2,6 @@ import { ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { loadState, saveState } from '@/utils/storage'
 
-// Jedlá dňa v poradí, v akom sa zobrazia
 export const MEALS = [
   { id: 'breakfast', label: 'Raňajky' },
   { id: 'lunch', label: 'Obed' },
@@ -10,16 +9,11 @@ export const MEALS = [
   { id: 'snack', label: 'Snack' },
 ]
 
-// Tvar záznamu:
-// { id, date: '2026-12-05', meal: 'lunch', name: 'Kuracie prsia s ryžou',
-//   kcal: 650, protein: 52, carbs: 75, fat: 12 }
-
 export const useNutritionStore = defineStore('nutrition', () => {
   const entries = ref(loadState('nutrition', []))
 
   watch(entries, (value) => saveState('nutrition', value), { deep: true })
 
-  // Záznamy jedného dňa zoradené podľa jedla (raňajky → snack)
   function getEntriesForDate(date) {
     const order = MEALS.map((meal) => meal.id)
     return entries.value
@@ -27,7 +21,6 @@ export const useNutritionStore = defineStore('nutrition', () => {
       .sort((a, b) => order.indexOf(a.meal) - order.indexOf(b.meal))
   }
 
-  // Súčet kalórií a makier za deň
   function getTotalsForDate(date) {
     return getEntriesForDate(date).reduce(
       (totals, entry) => ({
@@ -40,7 +33,6 @@ export const useNutritionStore = defineStore('nutrition', () => {
     )
   }
 
-  // Dni, v ktorých je aspoň jeden záznam (pre štatistiky)
   function getLoggedDates() {
     return [...new Set(entries.value.map((entry) => entry.date))].sort()
   }
@@ -51,7 +43,6 @@ export const useNutritionStore = defineStore('nutrition', () => {
       date: data.date,
       meal: data.meal,
       name: data.name.trim(),
-      // Prázdne pole = 0; čísla zaokrúhlime na 1 desatinné miesto
       kcal: Math.round(Number(data.kcal || 0)),
       protein: Math.round(Number(data.protein || 0) * 10) / 10,
       carbs: Math.round(Number(data.carbs || 0) * 10) / 10,

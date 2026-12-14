@@ -5,14 +5,12 @@ import { loadState, saveState } from '@/utils/storage'
 import { slugify } from '@/utils/format'
 
 export const useRecipesStore = defineStore('recipes', () => {
-  // Do localStorage ukladáme iba vlastné recepty a id obľúbených. Predvolené sú v kóde.
   const customRecipes = ref(loadState('custom-recipes', []))
   const favoriteIds = ref(loadState('favorite-recipes', []))
 
   watch(customRecipes, (value) => saveState('custom-recipes', value), { deep: true })
   watch(favoriteIds, (value) => saveState('favorite-recipes', value), { deep: true })
 
-  // Všetky recepty = predvolené + vlastné, zoradené podľa abecedy
   const recipes = computed(() =>
     [...DEFAULT_RECIPES, ...customRecipes.value].sort((a, b) => a.name.localeCompare(b.name, 'sk')),
   )
@@ -39,12 +37,10 @@ export const useRecipesStore = defineStore('recipes', () => {
     }
   }
 
-  // Pridá vlastný recept a vráti jeho id (slug)
   function addRecipe(data) {
     const base = slugify(data.name) || 'recept'
     let id = base
     let counter = 2
-    // Ak slug už existuje, pridáme číslo: "omeleta-2"
     while (getRecipe(id)) {
       id = `${base}-${counter}`
       counter++

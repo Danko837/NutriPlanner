@@ -1,5 +1,4 @@
 <script setup>
-// Dashboard – prehľad dát zo všetkých stores na jednom mieste.
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ChefHat, Plus, Utensils } from '@lucide/vue'
@@ -21,17 +20,14 @@ const nutritionStore = useNutritionStore()
 const recipesStore = useRecipesStore()
 const progressStore = useProgressStore()
 
-// Dnešný dátum po slovensky, napr. "piatok 11. decembra"
 const today = new Date().toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'long' })
 
-// Pozdrav podľa času dňa a mena z nastavení
 const greeting = computed(() => {
   const hour = new Date().getHours()
   const text = hour < 10 ? 'Dobré ráno' : hour < 18 ? 'Dobrý deň' : 'Dobrý večer'
   return settingsStore.displayName ? `${text}, ${settingsStore.displayName}` : text
 })
 
-// --- Výživa dnes ---
 const todayTotals = computed(() => nutritionStore.getTotalsForDate(todayISO()))
 const todayEntries = computed(() => nutritionStore.getEntriesForDate(todayISO()))
 
@@ -54,8 +50,6 @@ function mealLabel(mealId) {
   return MEALS.find((meal) => meal.id === mealId)?.label ?? ''
 }
 
-// Priemer kalórií za posledných 7 ukončených dní (bez dneška, ktorý ešte nie je kompletný).
-// Počítajú sa iba dni, v ktorých je niečo zapísané.
 const weekAverage = computed(() => {
   const totals = []
   for (let i = 1; i <= 7; i++) {
@@ -68,7 +62,6 @@ const weekAverage = computed(() => {
   return { kcal: Math.round(totals.reduce((sum, kcal) => sum + kcal, 0) / totals.length), days: totals.length }
 })
 
-// --- Odporúčané recepty: zmestia sa do zvyšku denného cieľa, najviac bielkovín ---
 const suggestedRecipes = computed(() =>
   recipesStore.recipes
     .filter((recipe) => recipe.kcal <= remainingKcal.value)
@@ -80,7 +73,6 @@ function openRecipe(id) {
   router.push({ name: 'recipe-detail', params: { slug: id } })
 }
 
-// --- Hmotnosť ---
 const weightPoints = computed(() =>
   progressStore.sortedWeights.slice(-30).map((entry) => ({ label: formatDayMonth(entry.date), value: entry.weight })),
 )

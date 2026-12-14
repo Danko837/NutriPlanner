@@ -1,26 +1,17 @@
 <script setup>
-// ProgressChart – čiarový graf v čistom SVG, bez knižnice.
-//
-// Princíp: každý bod má x (poradie) a y (hodnota). Hodnoty prepočítame na percentá
-// výšky a šírky grafu a z nich poskladáme SVG cestu "M x y L x y ...".
-// SVG má viewBox 0–100 a preserveAspectRatio="none", takže sa roztiahne na
-// ľubovoľnú šírku. Body, popisky a tooltip sú HTML prvky umiestnené v percentách,
-// preto sa pri roztiahnutí nedeformujú.
 import { computed, ref, useId } from 'vue'
 import { formatNumber } from '@/utils/format'
 
 const props = defineProps({
-  // [{ label: '5. 12.', value: 82.4 }, ...] – aspoň 1 bod; prázdny stav rieši rodič
   points: { type: Array, required: true },
   unit: { type: String, default: '' },
   color: { type: String, default: 'var(--color-accent)' },
-  goal: { type: Number, default: null }, // voliteľná čiara cieľa
-  height: { type: Number, default: 220 }, // výška v px
+  goal: { type: Number, default: null },
+  height: { type: Number, default: 220 },
 })
 
 const gradientId = useId()
 
-// Rozsah osi Y s rezervou, aby čiara nebola nalepená na okraji
 const range = computed(() => {
   const values = props.points.map((point) => point.value)
   if (props.goal !== null) values.push(props.goal)
@@ -34,7 +25,6 @@ const range = computed(() => {
   return { min: min - padding, max: max + padding }
 })
 
-// Prepočet hodnoty na percentá (0 = hore, 100 = dole)
 function toY(value) {
   const { min, max } = range.value
   return 100 - ((value - min) / (max - min)) * 100
@@ -48,24 +38,20 @@ const coords = computed(() =>
   props.points.map((point, index) => ({ ...point, x: toX(index), y: toY(point.value) })),
 )
 
-// "M 0 40 L 25 35 L 50 30 ..."
 const linePath = computed(() =>
   coords.value.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' '),
 )
 
-// Plocha pod čiarou: rovnaká cesta, len uzavretá dole
 const areaPath = computed(() => `${linePath.value} L ${coords.value.at(-1).x} 100 L ${coords.value[0].x} 100 Z`)
 
 const goalY = computed(() => (props.goal === null ? null : toY(props.goal)))
 
-// Popisky osi Y: horná, stredná, dolná hodnota (veľké čísla bez desatín)
 const yLabels = computed(() => {
   const { min, max } = range.value
   const decimals = max >= 100 ? 0 : 1
   return [max, (min + max) / 2, min].map((value) => ({ value: formatNumber(value, decimals), y: toY(value) }))
 })
 
-// --- Tooltip: najbližší bod k pozícii myši alebo prsta ---
 const activeIndex = ref(null)
 
 function onPointerMove(event) {
@@ -100,7 +86,6 @@ const activePoint = computed(() => (activeIndex.value === null ? null : coords.v
           </linearGradient>
         </defs>
 
-        <!-- vodorovné pomocné čiary -->
         <line v-for="label in yLabels" :key="label.y" x1="0" x2="100" :y1="label.y" :y2="label.y" class="chart__grid" />
 
         <line v-if="goalY !== null" x1="0" x2="100" :y1="goalY" :y2="goalY" class="chart__goal" />
@@ -113,7 +98,6 @@ const activePoint = computed(() => (activeIndex.value === null ? null : coords.v
         cieľ {{ formatNumber(goal) }} {{ unit }}
       </span>
 
-      <!-- posledný bod je zvýraznený stále -->
       <span class="chart__dot chart__dot--last" :style="{ left: `${coords.at(-1).x}%`, top: `${coords.at(-1).y}%` }"></span>
 
       <template v-if="activePoint">
@@ -162,12 +146,10 @@ const activePoint = computed(() => (activeIndex.value === null ? null : coords.v
 .chart__plot {
   position: relative;
   min-height: 0;
-  touch-action: pan-y; /* na mobile ostane posúvanie stránky */
+  touch-action: pan-y;
   cursor: crosshair;
 }
 
-/* Absolútne umiestnenie: SVG s viewBox 0–100 by inak malo pomer strán 1:1
-   a natiahlo by graf do výšky. Takto vyplní presne rámček grafu. */
 .chart__svg {
   position: absolute;
   inset: 0;
@@ -179,7 +161,7 @@ const activePoint = computed(() => (activeIndex.value === null ? null : coords.v
 .chart__grid {
   stroke: var(--color-border);
   stroke-width: 1;
-  vector-effect: non-scaling-stroke; /* hrúbka čiary sa neroztiahne s grafom */
+  vector-effect: non-scaling-stroke;
 }
 
 .chart__goal {
